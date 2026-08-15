@@ -1,0 +1,36 @@
+<nav class="sidebar-nav" aria-label="Sidebar navigation">
+  <div class="nav-group" *ngFor="let group of groups()">
+    <button
+      type="button"
+      class="nav-anchor main-item"
+      [routerLink]="group.route"
+      routerLinkActive="active"
+      [routerLinkActiveOptions]="{ exact: false }"
+      (click)="onToggleGroup(group)"
+    >
+      <span class="nav-label">
+        <span class="nav-icon">
+          {{ group.title === 'Dashboard' ? '▣' : group.title === 'Products' ? '▤' : '⚙' }}
+        </span>
+        <span>{{ group.title }}</span>
+      </span>
+
+      <span *ngIf="group.children?.length" class="chevron" [class.chevron-open]="group.expanded">▸</span>
+    </button>
+
+    <div
+      class="submenu"
+      *ngIf="group.children?.length"
+      [class.is-expanded]="group.expanded"
+    >
+      <a
+        *ngFor="let child of group.children"
+        class="nav-anchor sub-item"
+        [routerLink]="child.route"
+        routerLinkActive="active"
+      >
+        {{ child.label }}
+      </a>
+    </div>
+  </div>
+</nav>

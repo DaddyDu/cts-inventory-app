@@ -1,0 +1,14 @@
+<app-route-page
+  [title]="'Collections'"
+  [description]="'Build and manage your product collections for different sales channels and categories.'"
+  [metrics]="[
+    { label: 'Active collections', value: '24', trend: '+8%', tone: 'blue' },
+    { label: 'Seasonal items', value: '180', trend: '+12%', tone: 'green' },
+    { label: 'Low stock groups', value: '7', trend: '-4%', tone: 'amber' }
+  ]"
+  [rows]="[
+    { label: 'Premium essentials', value: '12 SKUs', status: 'success', meta: 'Healthy' },
+    { label: 'Seasonal drops', value: '8 SKUs', status: 'warning', meta: 'Watchlist' },
+    { label: 'Bestsellers', value: '19 SKUs', status: 'neutral', meta: 'Active' }
+  ]"
+></app-route-page>

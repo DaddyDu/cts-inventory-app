@@ -1,0 +1,14 @@
+<app-route-page
+  [title]="'Inventory'"
+  [description]="'Track stock levels, warehouse movement, and replenishment priorities in real time.'"
+  [metrics]="[
+    { label: 'On hand', value: '8,420', trend: '+6%', tone: 'blue' },
+    { label: 'Allocated', value: '1,298', trend: '+3%', tone: 'green' },
+    { label: 'Backorder', value: '94', trend: '-2%', tone: 'rose' }
+  ]"
+  [rows]="[
+    { label: 'Warehouse A', value: '2,730 units', status: 'success', meta: 'Healthy' },
+    { label: 'Warehouse B', value: '1,980 units', status: 'neutral', meta: 'Stable' },
+    { label: 'Warehouse C', value: '540 units', status: 'warning', meta: 'Reorder' }
+  ]"
+></app-route-page>

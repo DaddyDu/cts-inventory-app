@@ -1,0 +1,31 @@
+<div class="dashboard-shell">
+  <button class="mobile-menu-toggle" type="button" aria-label="Toggle navigation" (click)="toggleSidebar()">
+    ☰
+  </button>
+
+  <div class="dashboard-layout">
+    <aside class="sidebar" [class.is-open]="sidebarOpen()">
+      <div class="brand-wrap">
+        <div class="brand-mark">C</div>
+        <span class="brand-name">Chariteas</span>
+      </div>
+
+      <app-dashboard-sidebar
+        [groups]="groups"
+        (toggleGroup)="toggleGroup($event)"
+      ></app-dashboard-sidebar>
+
+      <app-dashboard-footer></app-dashboard-footer>
+    </aside>
+
+    <div class="sidebar-backdrop" *ngIf="sidebarOpen()" (click)="toggleSidebar()"></div>
+
+    <main class="main-panel">
+      <app-dashboard-header></app-dashboard-header>
+
+      <div class="page-content">
+        <router-outlet />
+      </div>
+    </main>
+  </div>
+</div>

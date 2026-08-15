@@ -1,0 +1,63 @@
+<section class="login-page">
+  <div class="login-card">
+    <div class="login-header">
+      <p class="eyebrow">CTS Inventory</p>
+      <h1>Sign in</h1>
+      <p class="subtitle">Access your inventory dashboard.</p>
+    </div>
+
+    <form [formGroup]="loginForm" (ngSubmit)="onSubmit()" novalidate>
+      <div class="field-group">
+        <label for="email">Email</label>
+        <input
+          id="email"
+          type="email"
+          formControlName="email"
+          placeholder="name@company.com"
+          [class.invalid]="loginForm.get('email')?.touched && loginForm.get('email')?.invalid"
+        />
+        <small
+          class="error-message"
+          *ngIf="loginForm.get('email')?.touched && loginForm.get('email')?.hasError('required')"
+        >
+          Email is required.
+        </small>
+        <small
+          class="error-message"
+          *ngIf="loginForm.get('email')?.touched && loginForm.get('email')?.hasError('email')"
+        >
+          Enter a valid email address.
+        </small>
+      </div>
+
+      <div class="field-group">
+        <label for="password">Password</label>
+        <input
+          id="password"
+          type="password"
+          formControlName="password"
+          placeholder="Enter your password"
+          [class.invalid]="loginForm.get('password')?.touched && loginForm.get('password')?.invalid"
+        />
+        <small
+          class="error-message"
+          *ngIf="loginForm.get('password')?.touched && loginForm.get('password')?.hasError('required')"
+        >
+          Password is required.
+        </small>
+        <small
+          class="error-message"
+          *ngIf="loginForm.get('password')?.touched && loginForm.get('password')?.hasError('minlength')"
+        >
+          Password must be at least 6 characters long.
+        </small>
+      </div>
+
+      <p class="error-message server-error" *ngIf="errorMessage">{{ errorMessage }}</p>
+
+      <button type="submit" class="submit-button" [disabled]="isSubmitting">
+        {{ isSubmitting ? 'Signing in...' : 'Login' }}
+      </button>
+    </form>
+  </div>
+</section>

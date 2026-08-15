@@ -1,0 +1,14 @@
+<app-route-page
+  [title]="'Users'"
+  [description]="'Manage access, team roles, and permission levels across the inventory operations workflow.'"
+  [metrics]="[
+    { label: 'Active users', value: '46', trend: '+7%', tone: 'blue' },
+    { label: 'Admins', value: '5', trend: '+1%', tone: 'green' },
+    { label: 'Pending invites', value: '4', trend: '-2%', tone: 'amber' }
+  ]"
+  [rows]="[
+    { label: 'Operations lead', value: 'Sarah Lin', status: 'success', meta: 'Admin' },
+    { label: 'Warehouse manager', value: 'Daniel Cole', status: 'neutral', meta: 'Manager' },
+    { label: 'Inventory analyst', value: 'Priya Shah', status: 'warning', meta: 'Editor' }
+  ]"
+></app-route-page>

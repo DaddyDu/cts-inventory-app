@@ -1,0 +1,43 @@
+<section class="page">
+  <div class="page-intro">
+    <h1>{{ title() }}</h1>
+    <p class="subtitle">{{ description() }}</p>
+  </div>
+
+  <div class="metric-grid" *ngIf="metrics().length">
+    <article class="metric-card" *ngFor="let metric of metrics()" [class]="'tone-' + metric.tone">
+      <div class="metric-icon">{{ metric.label.charAt(0).toUpperCase() }}</div>
+      <div class="metric-body">
+        <p>{{ metric.label }}</p>
+        <h2>{{ metric.value }}</h2>
+      </div>
+      <span class="trend">{{ metric.trend }}</span>
+    </article>
+  </div>
+
+  <div class="table-card">
+    <div class="table-header">
+      <h3>{{ title() }} overview</h3>
+      <button type="button" class="table-action">View all</button>
+    </div>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Item</th>
+          <th>Value</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let row of rows()">
+          <td>{{ row.label }}</td>
+          <td>{{ row.value }}</td>
+          <td>
+            <span class="status" [ngClass]="row.status || 'neutral'">{{ row.meta || (row.status || 'neutral') | titlecase }}</span>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>

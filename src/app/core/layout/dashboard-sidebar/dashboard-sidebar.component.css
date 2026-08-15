@@ -1,0 +1,120 @@
+.sidebar-nav {
+  margin-top: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.nav-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.nav-anchor {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  border: none;
+  background: transparent;
+  text-decoration: none;
+  color: #334155;
+  border-radius: 12px;
+  padding: 0.7rem 0.8rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  transform-origin: left center;
+  animation: navPulse 180ms ease-out;
+}
+
+.nav-anchor.active {
+  background: rgba(144, 105, 173, 0.12);
+  color: #9069ad;
+  box-shadow: 0 3px 10px rgba(144, 105, 173, 0.08);
+}
+
+.nav-anchor:hover {
+  background: rgba(144, 105, 173, 0.08);
+  color: #7c5a96;
+}
+
+.nav-anchor:active {
+  animation: navTap 180ms ease-out;
+}
+
+.nav-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+}
+
+.nav-icon {
+  width: 1.6rem;
+  height: 1.6rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0.6rem;
+  background: rgba(148, 163, 184, 0.12);
+  font-size: 0.8rem;
+  color: #475569;
+}
+
+.chevron {
+  font-size: 0.8rem;
+  transition: transform 0.2s ease;
+}
+
+.chevron-open {
+  transform: rotate(90deg);
+}
+
+.submenu {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.3s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.2s ease;
+  opacity: 0;
+  margin: 0;
+  padding-left: 1.1rem;
+}
+
+.submenu.is-expanded {
+  max-height: 500px;
+  opacity: 1;
+}
+
+.submenu a {
+  display: block;
+  color: #4b5563;
+  padding: 0.55rem 0.8rem;
+  margin-top: 0.1rem;
+  font-size: 0.85rem;
+  text-decoration: none;
+  border-radius: 8px;
+  transition: all 0.2s ease;
+}
+
+.submenu a:hover {
+  background: rgba(144, 105, 173, 0.08);
+  color: #7c5a96;
+}
+
+.submenu a.active {
+  background: rgba(144, 105, 173, 0.12);
+  color: #9069ad;
+  font-weight: 600;
+}
+
+@keyframes navTap {
+  0% { transform: scale(1); }
+  45% { transform: scale(0.98); }
+  100% { transform: scale(1); }
+}
+
+@keyframes navPulse {
+  0% { opacity: 0.6; }
+  100% { opacity: 1; }
+}

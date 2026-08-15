@@ -1,0 +1,14 @@
+<app-route-page
+  [title]="'Suppliers'"
+  [description]="'Monitor vendor performance, compliance, reliability, and purchase relationships.'"
+  [metrics]="[
+    { label: 'Approved vendors', value: '128', trend: '+9%', tone: 'blue' },
+    { label: 'On-time rate', value: '96%', trend: '+3%', tone: 'green' },
+    { label: 'Risk alerts', value: '4', trend: '-1%', tone: 'rose' }
+  ]"
+  [rows]="[
+    { label: 'Northline Supply', value: '96% OTIF', status: 'success', meta: 'Reliable' },
+    { label: 'BluePeak Imports', value: '88% OTIF', status: 'warning', meta: 'Monitor' },
+    { label: 'Silver Coast Goods', value: '91% OTIF', status: 'neutral', meta: 'Stable' }
+  ]"
+></app-route-page>
