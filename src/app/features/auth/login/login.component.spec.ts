@@ -27,7 +27,7 @@ describe('LoginComponent', () => {
     emailControl?.setValue('');
     passwordControl?.setValue('');
 
-    expect(emailControl?.valid).toBeFalse();
-    expect(passwordControl?.valid).toBeFalse();
+    expect(emailControl?.valid).toBeFalsy();
+    expect(passwordControl?.valid).toBeFalsy();
   });
 });

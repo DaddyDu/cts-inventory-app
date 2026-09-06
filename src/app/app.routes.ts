@@ -1,9 +1,11 @@
 import { Routes } from '@angular/router';
 
+import { authGuard } from './features/auth/guards/auth.guard';
+
 export const routes: Routes = [
   {
     path: '',
-    redirectTo: '/dashboard/overview',
+    redirectTo: '/login',
     pathMatch: 'full',
   },
   {
@@ -13,6 +15,7 @@ export const routes: Routes = [
   },
   {
     path: 'dashboard',
+    canActivate: [authGuard],
     loadComponent: () =>
       import('./core/layout/dashboard-shell/dashboard-shell.component').then((m) => m.DashboardShellComponent),
     children: [

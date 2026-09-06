@@ -1,14 +1,280 @@
 <app-route-page
   [title]="'Inventory'"
   [description]="'Track stock levels, warehouse movement, and replenishment priorities in real time.'"
-  [metrics]="[
-    { label: 'On hand', value: '8,420', trend: '+6%', tone: 'blue' },
-    { label: 'Allocated', value: '1,298', trend: '+3%', tone: 'green' },
-    { label: 'Backorder', value: '94', trend: '-2%', tone: 'rose' }
-  ]"
-  [rows]="[
-    { label: 'Warehouse A', value: '2,730 units', status: 'success', meta: 'Healthy' },
-    { label: 'Warehouse B', value: '1,980 units', status: 'neutral', meta: 'Stable' },
-    { label: 'Warehouse C', value: '540 units', status: 'warning', meta: 'Reorder' }
-  ]"
-></app-route-page>
+>
+  <div class="error-message" *ngIf="errorMessage()">
+    {{ errorMessage() }}
+  </div>
+
+  <div class="inventory-toolbar">
+    <div class="search-filter-group">
+      <p-iconfield iconPosition="left">
+        <p-inputicon styleClass="pi pi-search" />
+        <input
+          pInputText
+          type="text"
+          [value]="searchQuery()"
+          (input)="onSearch($event)"
+          placeholder="Search products..."
+          class="search-input"
+        />
+      </p-iconfield>
+
+      <select
+        [value]="selectedCategory()"
+        (change)="onCategoryChange($any($event.target).value)"
+        class="category-select"
+      >
+        <option value="">All Categories</option>
+        <option *ngFor="let cat of categories()" [value]="cat">{{ cat }}</option>
+      </select>
+
+      <p-button
+        label="Clear"
+        icon="pi pi-filter-slash"
+        [text]="true"
+        severity="secondary"
+        (onClick)="clearFilters()"
+        pTooltip="Clear all filters"
+        tooltipPosition="top"
+      />
+    </div>
+
+    <div class="toolbar-actions">
+      <p-selectbutton
+        [options]="viewOptions"
+        [(ngModel)]="viewMode"
+        optionLabel="label"
+        optionValue="value"
+      >
+      </p-selectbutton>
+
+      <p-button
+        label="Add Product"
+        icon="pi pi-plus"
+        (onClick)="openCreate()"
+        severity="primary"
+      />
+    </div>
+  </div>
+
+  <p-dataview
+    #dv
+    [value]="products()"
+    [lazy]="true"
+    [totalRecords]="totalRecords()"
+    [paginator]="false"
+    [loading]="isLoading()"
+    [layout]="viewMode()"
+  >
+    <ng-template #header>
+      <div class="dataview-header">
+        <span>Products ({{ totalRecords() }})</span>
+        <span class="loaded-count" *ngIf="products().length < totalRecords()">
+          Loaded {{ products().length }} of {{ totalRecords() }}
+        </span>
+      </div>
+    </ng-template>
+
+    <ng-template #list let-items>
+      <div class="product-list">
+        <div class="product-list-item" *ngFor="let product of items">
+          <div class="list-item-main">
+            <div class="list-item-info">
+              <h3>{{ product.name }}</h3>
+              <p class="category">{{ product.category || 'Uncategorized' }}</p>
+              <p class="description" *ngIf="product.description">{{ product.description }}</p>
+            </div>
+            <div class="list-item-meta">
+              <span class="price">${{ product.price | number : '1.2-2' }}</span>
+              <p-tag
+                [value]="product.is_active ? 'Active' : 'Inactive'"
+                [severity]="product.is_active ? 'success' : 'danger'"
+              />
+            </div>
+          </div>
+          <div class="list-item-actions">
+            <p-button
+              icon="pi pi-pencil"
+              [text]="true"
+              [rounded]="true"
+              severity="secondary"
+              (onClick)="openEdit(product)"
+              pTooltip="Edit"
+              tooltipPosition="top"
+            />
+            <p-button
+              icon="pi pi-trash"
+              [text]="true"
+              [rounded]="true"
+              severity="danger"
+              (onClick)="deleteProduct(product)"
+              pTooltip="Delete"
+              tooltipPosition="top"
+            />
+          </div>
+        </div>
+      </div>
+    </ng-template>
+
+    <ng-template #grid let-items>
+      <div class="product-grid">
+        <div class="product-grid-item" *ngFor="let product of items">
+          <div class="grid-item-image">
+            <img
+              [src]="product.photo || 'https://placehold.co/800?text=No%20Image%20Available&font=roboto'"
+              [alt]="product.name"
+            />
+          </div>
+          <div class="grid-item-body">
+            <h3>{{ product.name }}</h3>
+            <p class="category">{{ product.category || 'Uncategorized' }}</p>
+            <p class="description" *ngIf="product.description">{{ product.description }}</p>
+            <div class="grid-item-footer">
+              <span class="price">${{ product.price | number : '1.2-2' }}</span>
+              <p-tag
+                [value]="product.is_active ? 'Active' : 'Inactive'"
+                [severity]="product.is_active ? 'success' : 'danger'"
+              />
+            </div>
+          </div>
+          <div class="grid-item-actions">
+            <p-button
+              icon="pi pi-pencil"
+              [text]="true"
+              [rounded]="true"
+              severity="secondary"
+              (onClick)="openEdit(product)"
+              pTooltip="Edit"
+              tooltipPosition="top"
+            />
+            <p-button
+              icon="pi pi-trash"
+              [text]="true"
+              [rounded]="true"
+              severity="danger"
+              (onClick)="deleteProduct(product)"
+              pTooltip="Delete"
+              tooltipPosition="top"
+            />
+          </div>
+        </div>
+      </div>
+    </ng-template>
+
+    <ng-template #empty>
+      <div class="empty-message">
+        <p>No products found. Create your first product to get started.</p>
+      </div>
+    </ng-template>
+  </p-dataview>
+
+  <div class="loading-more" *ngIf="isLoadingMore()">
+    <i class="pi pi-spin pi-spinner"></i>
+    <span>Loading more products...</span>
+  </div>
+
+  <div class="end-of-list" *ngIf="!hasMore() && products().length > 0">
+    <p>All products loaded.</p>
+  </div>
+
+  <p-dialog
+    [header]="editingProduct() ? 'Edit Product' : 'Create Product'"
+    [(visible)]="showDialog"
+    [modal]="true"
+    [style]="{ width: '32rem' }"
+    [breakpoints]="{ '960px': '75vw', '641px': '90vw' }"
+    [closable]="true"
+    (onHide)="closeDialog()"
+  >
+    <form [formGroup]="productForm" (ngSubmit)="saveProduct()" class="product-form">
+      <div class="form-field">
+        <p-floatlabel variant="on">
+          <input
+            id="name"
+            type="text"
+            pInputText
+            formControlName="name"
+            class="form-control"
+          />
+          <label for="name">Name</label>
+        </p-floatlabel>
+        <span class="form-error" *ngIf="productForm.get('name')?.invalid && productForm.get('name')?.touched">
+          Name is required.
+        </span>
+      </div>
+
+      <div class="form-field">
+        <p-floatlabel variant="on">
+          <input
+            id="price"
+            type="number"
+            pInputText
+            formControlName="price"
+            step="0.01"
+            min="0"
+            class="form-control"
+          />
+          <label for="price">Price</label>
+        </p-floatlabel>
+        <span class="form-error" *ngIf="productForm.get('price')?.invalid && productForm.get('price')?.touched">
+          Price must be a positive number.
+        </span>
+      </div>
+
+      <div class="form-field">
+        <p-floatlabel variant="on">
+          <input
+            id="category"
+            type="text"
+            pInputText
+            formControlName="category"
+            class="form-control"
+          />
+          <label for="category">Category</label>
+        </p-floatlabel>
+      </div>
+
+      <div class="form-field">
+        <p-floatlabel variant="on">
+          <textarea
+            id="description"
+            pInputText
+            formControlName="description"
+            rows="3"
+            class="form-control"
+          ></textarea>
+          <label for="description">Description</label>
+        </p-floatlabel>
+      </div>
+
+      <div class="form-actions">
+        <p-button
+          label="Save"
+          type="submit"
+          severity="primary"
+          [disabled]="productForm.invalid"
+        />
+        <p-button
+          label="Cancel"
+          type="button"
+          [text]="true"
+          severity="secondary"
+          (onClick)="closeDialog()"
+        />
+      </div>
+    </form>
+  </p-dialog>
+
+  <button
+    type="button"
+    class="scroll-to-top"
+    (click)="scrollToTop()"
+    pTooltip="Scroll to top"
+    tooltipPosition="left"
+  >
+    <i class="pi pi-arrow-up"></i>
+  </button>
+
+  <p-confirmdialog />
+</app-route-page>

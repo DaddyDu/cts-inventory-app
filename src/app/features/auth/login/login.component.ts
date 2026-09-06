@@ -38,11 +38,11 @@ export class LoginComponent {
     this.authService.login(this.loginForm.getRawValue()).subscribe({
       next: () => {
         this.isSubmitting = false;
-        this.router.navigateByUrl('/');
+        this.router.navigateByUrl('/dashboard');
       },
       error: () => {
         this.isSubmitting = false;
-        this.errorMessage = 'Unable to sign in. Please try again.';
+        this.errorMessage = 'Unable to sign in. Please check your credentials and try again.';
       },
     });
   }
