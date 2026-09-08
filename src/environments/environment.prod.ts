@@ -1,4 +1,4 @@
 export const environment = {
   production: true,
-  apiUrl: 'https://your-api-domain.com/api/v1',
+  apiUrl: 'https://cts-inventory-api.onrender.com/api/v1',
 };
